@@ -25,14 +25,6 @@
     citySelect.appendChild(opt);
   });
 
-  /* ─── Pre-select current city ─── */
-  var currentCity = cities.getCurrentCity ? cities.getCurrentCity() : null;
-  if (currentCity && currentCity.slug) {
-    citySelect.value = currentCity.slug;
-    // Trigger change to populate neighborhoods
-    citySelect.dispatchEvent(new Event("change"));
-  }
-
   /* ─── Update neighborhood on city change ─── */
   citySelect.addEventListener("change", function () {
     var slug = citySelect.value;
@@ -62,6 +54,14 @@
       neighborhoodSelect.appendChild(opt);
     });
   });
+
+  /* ─── Pre-select current city ─── */
+  var currentCity = cities.getCurrentCity ? cities.getCurrentCity() : null;
+  if (currentCity && currentCity.slug) {
+    citySelect.value = currentCity.slug;
+    // The listener above fills in the neighborhoods
+    citySelect.dispatchEvent(new Event("change"));
+  }
 
   /* ─── Render vibe tag toggles ─── */
   var vibeContainer = document.getElementById("vibeTagsContainer");
@@ -129,6 +129,22 @@
     localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
   }
 
+  /* There is no backend: a prefilled GitHub issue is how a suggestion reaches us. */
+  function buildIssueUrl(submission) {
+    var body = [
+      "City: " + submission.city,
+      "Neighborhood: " + submission.area,
+      "Type: " + submission.category,
+      "Closes: " + submission.closingTime,
+      "Address: " + (submission.address || "not given"),
+      "Website: " + (submission.website || "not given"),
+      "Rating: " + (submission.rating || "not given"),
+      "Vibes: " + submission.vibeTags,
+    ].join("\n");
+    return "https://github.com/hondoentertainment/LateNightVibesSeattle/issues/new?title=" +
+      encodeURIComponent("Venue suggestion: " + submission.name) + "&body=" + encodeURIComponent(body);
+  }
+
   form.addEventListener("submit", function (e) {
     e.preventDefault();
     errorsEl.textContent = "";
@@ -160,6 +176,7 @@
     };
 
     saveSubmission(submission);
+    document.getElementById("sendSubmission").href = buildIssueUrl(submission);
 
     form.closest(".submit-card").style.display = "none";
     confirmationEl.style.display = "";

@@ -1,5 +1,7 @@
-// Example config. Copy to config.js and set your API key.
+// Example config. Deploys copy this file to config.js, so leave unset values empty.
 window.LNV_CONFIG = {
-  googlePlacesApiKey: "YOUR_GOOGLE_PLACES_API_KEY",
-  plausibleDomain: "your-domain.com",
+  // Google Places API key, restricted to your domain. Empty: no venue photos.
+  googlePlacesApiKey: "",
+  // Plausible analytics domain. Empty: no analytics.
+  plausibleDomain: "",
 };

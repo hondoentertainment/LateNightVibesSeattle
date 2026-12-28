@@ -2252,7 +2252,7 @@ startAutoRefresh();
 /* ─── City selector (desktop + mobile) ─── */
 (function initCitySelectors() {
   if (!window.LNVCities) return;
-  var allCities = window.LNVCities.getAllCities();
+  var allCities = window.LNVCities.getLiveCities();
   var currentSlug = window.LNVCities.getCurrentCitySlug();
 
   function populateSelect(sel) {

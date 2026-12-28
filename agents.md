@@ -54,7 +54,7 @@ vercel.json            ← Deployment config with security headers + clean URLs
 | Night Replay | `replay.html` | Post-night summaries and shareable cards |
 | Safe Night | `safety.html` | Emergency contacts, fake call, buddy system |
 | Submit | `submit.html` | Community venue submission form |
-| Cities | `cities.html` | Multi-city hub (8 US cities) |
+| Cities | `cities.html` | Multi-city hub (live cities link, held-back cities show as coming soon) |
 | Admin | `admin.html` | Dataset management dashboard |
 | 404 | `404.html` | Error page |
 

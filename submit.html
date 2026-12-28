@@ -34,7 +34,7 @@
     <main class="submit-layout" id="main">
       <section class="submit-card submit-hero" aria-labelledby="submitHeading">
         <h1 id="submitHeading">Submit a Venue</h1>
-        <p class="submit-desc">Know a great late-night spot? Tell us about it. Submissions are reviewed by our team before being added to the directory.</p>
+        <p class="submit-desc">Know a great late-night spot? Fill this in, then send it to us as a GitHub issue. We check each one before adding it.</p>
       </section>
 
       <section class="submit-card" aria-labelledby="formHeading">
@@ -147,10 +147,11 @@
       <!-- Confirmation shown after successful submit -->
       <section id="submitConfirmation" class="submit-card submit-confirmation" style="display:none" aria-labelledby="confirmHeading">
         <div class="confirm-icon" aria-hidden="true">&#x2714;</div>
-        <h2 id="confirmHeading">Venue Submitted!</h2>
-        <p>Thanks for your contribution. Your submission is now pending review by our team. Once approved, it will appear in the venue directory.</p>
+        <h2 id="confirmHeading">One more step</h2>
+        <p>Your suggestion is saved on this device. Send it to us to have it reviewed for the directory. You need a free GitHub account.</p>
         <div class="confirm-actions">
-          <button type="button" id="submitAnother" class="btn-submit">Submit Another</button>
+          <a id="sendSubmission" class="btn-submit" href="#" target="_blank" rel="noopener">Send suggestion</a>
+          <button type="button" id="submitAnother" class="btn-secondary">Add Another</button>
           <a href="index.html" class="btn-secondary">Back to Browse</a>
         </div>
       </section>

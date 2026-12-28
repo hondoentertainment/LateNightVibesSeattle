@@ -9,7 +9,7 @@
  *   fetched from the network on demand and cached for offline use, avoiding the
  *   bandwidth cost of precaching all 31 cities for users who only visit 1-2.
  */
-const CACHE_NAME = "lnv-v6";
+const CACHE_NAME = "lnv-v7";
 
 const PRECACHE_URLS = [
   "/",
@@ -35,6 +35,34 @@ const PRECACHE_URLS = [
   "/lib/storage-manager.js",
   "/lib/favorites-backup.js",
   "/lib/share-plan.js",
+  "/config.js",
+  "/lib/cities.js",
+  "/lib/detail-drawer.js",
+  "/lib/mobile-haptics.js",
+  "/lib/mood-match.js",
+  "/lib/safe-night.js",
+  "/lib/shared-nav.js",
+  "/lib/squad-sync.js",
+  "/lib/vibe-check.js",
+  "/venue-photos.js",
+  "/vibe-check-ui.js",
+  "/vibe-check.css",
+  "/cities.html",
+  "/mood.html",
+  "/mood.css",
+  "/mood.js",
+  "/replay.html",
+  "/replay.css",
+  "/replay.js",
+  "/safety.html",
+  "/safety.css",
+  "/safety.js",
+  "/squad.html",
+  "/squad.css",
+  "/squad.js",
+  "/submit.html",
+  "/submit.css",
+  "/submit.js",
   "/manifest.json",
   "/og-image.png",
   "/splash/splash-1170x2532.png",
