@@ -16,7 +16,7 @@ test.describe("Mobile viewport", () => {
     await expect(bottomNav.getByRole("link", { name: /for you/i })).toBeVisible();
     await expect(bottomNav.getByRole("link", { name: /plan/i })).toBeVisible();
     await expect(bottomNav.getByRole("link", { name: /saved/i })).toBeVisible();
-    await expect(bottomNav.getByRole("link", { name: /compare/i })).toBeVisible();
+    await expect(bottomNav.getByRole("link", { name: /submit/i })).toBeVisible();
   });
 
   test("bottom nav Browse links to index", async ({ page }) => {

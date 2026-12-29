@@ -52,9 +52,9 @@ test.describe("Recommendations page", () => {
   test("context mode select has options", async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 720 });
     await page.goto("/recommend.html");
-    await page.locator("#contextMode").waitFor({ state: "visible", timeout: 10000 });
+    await page.locator("#contextModeDesktop").waitFor({ state: "visible", timeout: 10000 });
 
-    const contextSelect = page.locator("#contextMode");
+    const contextSelect = page.locator("#contextModeDesktop");
     await expect(contextSelect).toContainText("General");
     await expect(contextSelect).toContainText("Date night");
     await expect(contextSelect).toContainText("Friends");

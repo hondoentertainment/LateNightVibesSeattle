@@ -3,7 +3,8 @@
  *
  * Configure your API key in config.js (see config.example.js).
  * With a key: uses Google Places API for real venue photos.
- * Without a key: uses Picsum Photos for unique placeholder imagery (gradient-free).
+ * Without a key: cards keep their vibe-coloured poster. Stock photos are not used,
+ * because a random picture on a real venue's card looks like a photo of that venue.
  *
  * To get a key:
  *  1. Go to https://console.cloud.google.com/
@@ -11,9 +12,10 @@
  *  3. Create an API key and restrict it to your domain
  *  4. Add it to config.js
  */
-const GOOGLE_PLACES_API_KEY = (window.LNV_CONFIG && window.LNV_CONFIG.googlePlacesApiKey) || "";
+const CONFIGURED_KEY = (window.LNV_CONFIG && window.LNV_CONFIG.googlePlacesApiKey) || "";
+// Deploys copy config.example.js to config.js, so ignore its placeholder value.
+const GOOGLE_PLACES_API_KEY = CONFIGURED_KEY.startsWith("YOUR_") ? "" : CONFIGURED_KEY;
 const PHOTO_MAX_WIDTH = 400;
-const PICSUM_BASE = "https://picsum.photos/seed/";
 const CACHE_TTL_MS = 1000 * 60 * 60 * 24 * 14; // 14 days
 const MAX_CACHE_ENTRIES = 200;
 const CACHE_KEY = "lnv_photo_cache_v1";
@@ -120,46 +122,15 @@ async function fetchVenuePhoto(venueName, area) {
 }
 
 /**
- * Simple string hash for Picsum seed (deterministic per venue).
- */
-function simpleHash(str) {
-  let h = 0;
-  const s = String(str || "");
-  for (let i = 0; i < s.length; i++) {
-    h = ((h << 5) - h) + s.charCodeAt(i);
-    h = h & h;
-  }
-  return Math.abs(h).toString(36);
-}
-
-/**
- * Get fallback placeholder image URL (Picsum) when no Places API key.
- */
-function getPicsumFallbackUrl(venueName, area) {
-  const seed = simpleHash(`${venueName}|${area}`);
-  return `${PICSUM_BASE}${seed}/400/300`;
-}
-
-/**
  * Apply a photo to a card's poster element.
- * Uses Google Places when API key is set; otherwise uses Picsum placeholders.
+ * Does nothing without a Google Places key.
  */
 async function applyVenuePhoto(posterEl, venueName, area) {
-  if (!posterEl) return;
+  if (!posterEl || !GOOGLE_PLACES_API_KEY) return;
 
-  if (GOOGLE_PLACES_API_KEY) {
-    const url = await fetchVenuePhoto(venueName, area);
-    if (url) {
-      posterEl.style.backgroundImage = `url(${url})`;
-      posterEl.style.backgroundSize = "cover";
-      posterEl.style.backgroundPosition = "center";
-      return;
-    }
-  }
-
-  // Fallback: Picsum Photos for unique imagery per venue (no API key needed)
-  const fallbackUrl = getPicsumFallbackUrl(venueName, area);
-  posterEl.style.backgroundImage = `url(${fallbackUrl})`;
+  const url = await fetchVenuePhoto(venueName, area);
+  if (!url) return;
+  posterEl.style.backgroundImage = `url(${url})`;
   posterEl.style.backgroundSize = "cover";
   posterEl.style.backgroundPosition = "center";
 }
@@ -192,7 +163,7 @@ function applyVenuePhotoWhenVisible(posterEl, venueName, area) {
 
 // Expose globally
 window.venuePhotos = {
-  isEnabled: () => true,
+  isEnabled: () => Boolean(GOOGLE_PLACES_API_KEY),
   applyVenuePhoto,
   applyVenuePhotoWhenVisible,
   fetchVenuePhoto,

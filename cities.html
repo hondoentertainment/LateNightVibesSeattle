@@ -101,6 +101,8 @@
 
       /* City Card */
       .city-card {
+        color: inherit;
+        text-decoration: none;
         position: relative;
         background: #101520;
         border-radius: 14px;
@@ -261,15 +263,14 @@
     <script src="lib/cities.js"></script>
     <script>
       (function () {
-        var ACTIVE_CITIES = { seattle: true };
 
         var REGIONS = [
-          { name: 'West Coast', slugs: ['seattle', 'san-francisco', 'san-jose', 'los-angeles', 'san-diego', 'portland', 'las-vegas', 'fresno'] },
-          { name: 'Southwest', slugs: ['phoenix', 'tucson', 'mesa', 'albuquerque', 'denver'] },
+          { name: 'West Coast', slugs: ['seattle', 'san-francisco', 'san-jose', 'los-angeles', 'san-diego', 'portland', 'las-vegas'] },
+          { name: 'Southwest', slugs: ['phoenix', 'tucson', 'albuquerque', 'denver'] },
           { name: 'Texas', slugs: ['houston', 'dallas', 'fort-worth', 'san-antonio', 'austin', 'el-paso'] },
           { name: 'Midwest', slugs: ['chicago', 'columbus', 'indianapolis', 'milwaukee', 'oklahoma-city', 'louisville'] },
           { name: 'Southeast', slugs: ['jacksonville', 'charlotte', 'nashville', 'memphis'] },
-          { name: 'Northeast', slugs: ['new-york', 'philadelphia'] }
+          { name: 'Northeast', slugs: ['new-york', 'philadelphia', 'washington-dc', 'baltimore'] }
         ];
 
         var container = document.getElementById('regionContainer');
@@ -279,8 +280,8 @@
         }
 
         function buildCard(city) {
-          var isActive = !!ACTIVE_CITIES[city.slug];
-          var card = document.createElement('div');
+          var isActive = LNVCities.isCityLive(city.slug);
+          var card = document.createElement(isActive ? 'a' : 'div');
           card.className = 'city-card' + (isActive ? ' active' : ' coming-soon');
 
           var inner = '';
@@ -301,12 +302,7 @@
 
           card.innerHTML = inner;
 
-          if (isActive) {
-            card.addEventListener('click', function () {
-              LNVCities.setCity(city.slug);
-              window.location.href = 'index.html?city=' + city.slug;
-            });
-          }
+          if (isActive) card.href = 'index.html?city=' + city.slug;
 
           return card;
         }
