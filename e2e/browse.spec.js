@@ -4,7 +4,25 @@ const { skipOnboarding, waitForBrowseReady } = require("./fixtures");
 
 test.describe("Browse page (index)", () => {
   test.beforeEach(async ({ page }) => {
-    skipOnboarding(page);
+    await skipOnboarding(page);
+    // The page changes with the hour, so each test says what time it is.
+    await page.clock.setFixedTime(new Date(2027, 0, 8, 12, 0));
+  });
+
+  test("late at night it starts with what is open", async ({ page }) => {
+    await page.clock.setFixedTime(new Date(2027, 0, 8, 23, 0));
+    await page.goto("/index.html");
+    await waitForBrowseReady(page);
+    await expect(page.locator("#openNowDesktop")).toBeChecked();
+    await expect(page.locator(".venue-card").first()).toBeVisible();
+  });
+
+  test("early in the morning, with everything closed, it still lists venues", async ({ page }) => {
+    await page.clock.setFixedTime(new Date(2027, 0, 8, 7, 0));
+    await page.goto("/index.html");
+    await waitForBrowseReady(page);
+    await expect(page.locator("#openNowDesktop")).not.toBeChecked();
+    await expect(page.locator(".venue-card")).toHaveCount(40);
   });
 
   test("loads and displays venue grid", async ({ page }) => {

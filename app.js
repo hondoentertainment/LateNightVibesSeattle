@@ -1876,7 +1876,9 @@ function restoreFilterState() {
     const data = raw ? JSON.parse(raw) : {};
 
     if (isNewSession && window.LNVFeatures && window.LNVFeatures.isLateArrivalHour) {
-      if (window.LNVFeatures.isLateArrivalHour()) {
+      // Before 9 AM still counts as "late", but by then everything has closed: don't greet people with an empty list.
+      const anyOpen = state.all.some((v) => isVenueOpen(normalizeValue(v["Typical Closing Time"])) === true);
+      if (window.LNVFeatures.isLateArrivalHour() && anyOpen) {
         state.openNowOnly = true;
         syncOpenNow();
       }
