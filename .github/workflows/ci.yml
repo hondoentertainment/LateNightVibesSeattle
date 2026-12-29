@@ -25,7 +25,8 @@ jobs:
         run: npm run validate
 
   browser:
-    runs-on: ubuntu-latest
+    # The installed Playwright does not support newer Ubuntu images yet.
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
