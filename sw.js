@@ -9,7 +9,7 @@
  *   fetched from the network on demand and cached for offline use, avoiding the
  *   bandwidth cost of precaching all 31 cities for users who only visit 1-2.
  */
-const CACHE_NAME = "lnv-v7";
+const CACHE_NAME = "lnv-v8";
 
 const PRECACHE_URLS = [
   "/",
@@ -17,6 +17,10 @@ const PRECACHE_URLS = [
   "/recommend.html",
   "/planner.html",
   "/neighborhoods.html",
+  "/last-call.html",
+  "/last-call.css",
+  "/last-call.js",
+  "/lib/last-call.js",
   "/styles.css",
   "/recommend.css",
   "/planner.css",

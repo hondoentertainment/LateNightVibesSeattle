@@ -6,11 +6,11 @@ test.describe("Browse page (index)", () => {
   test.beforeEach(async ({ page }) => {
     await skipOnboarding(page);
     // The page changes with the hour, so each test says what time it is.
-    await page.clock.setFixedTime(new Date(2027, 0, 8, 12, 0));
+    await page.clock.setFixedTime(new Date("2027-01-08T12:00:00-08:00"));
   });
 
   test("late at night it starts with what is open", async ({ page }) => {
-    await page.clock.setFixedTime(new Date(2027, 0, 8, 23, 0));
+    await page.clock.setFixedTime(new Date("2027-01-08T23:00:00-08:00"));
     await page.goto("/index.html");
     await waitForBrowseReady(page);
     await expect(page.locator("#openNowDesktop")).toBeChecked();
@@ -18,7 +18,7 @@ test.describe("Browse page (index)", () => {
   });
 
   test("early in the morning, with everything closed, it still lists venues", async ({ page }) => {
-    await page.clock.setFixedTime(new Date(2027, 0, 8, 7, 0));
+    await page.clock.setFixedTime(new Date("2027-01-08T07:00:00-08:00"));
     await page.goto("/index.html");
     await waitForBrowseReady(page);
     await expect(page.locator("#openNowDesktop")).not.toBeChecked();

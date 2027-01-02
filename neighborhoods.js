@@ -4,7 +4,7 @@ let allVenues = [];
 const $ = (id) => document.getElementById(id);
 
 /* ─── Import shared helpers from LNVCore (loaded via lib/core.js) ─── */
-const { normalizeValue, loadDataFromCSV, parseTimeToMinutes, minutesToLabel } = window.LNVCore;
+const { normalizeValue, loadDataFromCSV, parseTimeToMinutes, cityClock, minutesToLabel } = window.LNVCore;
 
 /* ─── Analyze a neighborhood ─── */
 function analyzeArea(areaName) {
@@ -45,8 +45,7 @@ function analyzeArea(areaName) {
   const bestFor = (window.LNVFeatures && window.LNVFeatures.getBestForVerdict) ? window.LNVFeatures.getBestForVerdict(topVibes, topCategories) : "varied vibes";
 
   let openNowCount = 0;
-  const now = new Date();
-  const nowMin = now.getHours() * 60 + now.getMinutes();
+  const nowMin = cityClock().minutes;
   const nowAdj = nowMin < 540 ? nowMin + 1440 : nowMin;
   venues.forEach(function (v) {
     const m = parseTimeToMinutes(v["Typical Closing Time"]);

@@ -3,7 +3,7 @@ const DEFAULT_CSV = (window.LNVCities && window.LNVCities.getCurrentCity().csv) 
 const PAGE_SIZE = 40;
 
 /* ─── Import shared helpers from LNVCore (loaded via lib/core.js) ─── */
-const { normalizeValue, loadDataFromCSV, parseTimeToMinutes, collectVibes, syncSelect, addListener, showToast, showErrorToast } = window.LNVCore;
+const { normalizeValue, loadDataFromCSV, parseTimeToMinutes, cityClock, collectVibes, syncSelect, addListener, showToast, showErrorToast } = window.LNVCore;
 
 const state = {
   all: [],
@@ -569,8 +569,7 @@ function setActiveVenueSync(venueKey, options) {
 function isVenueOpen(closingTimeStr) {
   const minutes = parseTimeToMinutes(closingTimeStr);
   if (minutes === null) return null;
-  const now = new Date();
-  const nowMinutes = now.getHours() * 60 + now.getMinutes();
+  const nowMinutes = cityClock().minutes;
   const closingAdj = minutes <= 360 ? minutes + 1440 : minutes;
   const nowAdj = nowMinutes < 540 ? nowMinutes + 1440 : nowMinutes;
   const openAt = 17 * 60;
@@ -581,8 +580,7 @@ function isVenueOpen(closingTimeStr) {
 function getClosingCountdown(closingTimeStr) {
   const minutes = parseTimeToMinutes(closingTimeStr);
   if (minutes === null) return null;
-  const now = new Date();
-  const nowMinutes = now.getHours() * 60 + now.getMinutes();
+  const nowMinutes = cityClock().minutes;
   const closingAdj = minutes <= 360 ? minutes + 1440 : minutes;
   const nowAdj = nowMinutes < 540 ? nowMinutes + 1440 : nowMinutes;
   const diff = closingAdj - nowAdj;
@@ -1288,9 +1286,6 @@ function getVenueCoords(venue) {
   if (window.LNVGeo && window.LNVGeo.getCoordsForVenue) {
     return window.LNVGeo.getCoordsForVenue(venue, citySlug);
   }
-  const lat = parseFloat(venue.Latitude);
-  const lng = parseFloat(venue.Longitude);
-  if (!isNaN(lat) && !isNaN(lng)) return [lat, lng];
   return null;
 }
 
@@ -1383,10 +1378,7 @@ function renderMap() {
 function updateMomentumHint() {
   const hint = $("momentumHint");
   if (!hint || state.currentView !== "map") return;
-  const now = new Date();
-  const h = now.getHours();
-  const min = now.getMinutes();
-  const nowMin = h * 60 + min;
+  const nowMin = cityClock().minutes;
   const isPeak = nowMin >= 23 * 60 || nowMin <= 2 * 60;
   const topAreas = ["Capitol Hill", "Belltown", "Downtown"];
   hint.textContent = isPeak
@@ -1646,7 +1638,7 @@ function updateTonightHighlights() {
 function updateTimeBanner() {
   const banner = elements.timeBanner;
   if (!banner) return;
-  const hour = new Date().getHours();
+  const hour = cityClock().hour;
   let icon = "";
   let text = "";
   let action = "";

@@ -49,7 +49,7 @@ test.describe("Accessibility", () => {
 
   test("planner build button is focusable", async ({ page }) => {
     await page.goto("/planner.html");
-    const buildBtn = page.getByRole("button", { name: /build my night/i });
+    const buildBtn = page.getByRole("button", { name: /build my night/i }).locator("visible=true");
     await buildBtn.focus();
     await expect(buildBtn).toBeFocused();
   });

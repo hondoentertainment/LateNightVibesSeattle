@@ -9,6 +9,7 @@ Live site: https://late-night-vibes-seattle.vercel.app
 | Page | Purpose |
 | --- | --- |
 | `index.html` | Browse venues as a grid or map, filter by area, vibe and closing time, save favorites |
+| `last-call.html` | Say where you are and how long you want to stay, and see what you can still reach, how long you'd have there and when to leave by |
 | `recommend.html` | Pick a place you like and get similar ones nearby |
 | `planner.html` | Build a multi-stop night and share it as a link |
 | `neighborhoods.html` | Compare two areas side by side |
@@ -41,11 +42,15 @@ These run on every pull request, and again before a deploy.
 
 Each city is a CSV in `data/`, registered in `lib/cities.js`.
 
-- **Seattle** is the main dataset, with 325 venues. It has coordinates and closing times but no street addresses.
+- **Seattle** is the main dataset, with 325 venues. It has closing times but no street addresses.
 - **20 other cities** list venues with street addresses.
 - **10 cities are held back** as "coming soon" (`COMING_SOON` in `lib/cities.js`), because their files contain generic placeholder names without addresses: Chicago, Dallas, Houston, Los Angeles, New York, Philadelphia, Phoenix, San Antonio, San Diego and San Jose.
 
 To launch a held-back city, replace its CSV with real venues and addresses, then remove it from `COMING_SOON`. `tests/live-cities.test.js` fails if a live city other than Seattle has a venue without an address.
+
+The coordinates in the CSVs were generated and many are miles out, so the site ignores them. Maps, distances and Last Call place each venue near the middle of its neighborhood (`lib/geo.js`), and the map says so. Real coordinates would need a geocoding service.
+
+"Open now" and the other time features use the clock of the city being browsed (`timeZone` in `lib/cities.js`), not the visitor's.
 
 Closing times are typed in by hand and are not refreshed automatically, so visitors should check with the venue.
 

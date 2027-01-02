@@ -30,7 +30,7 @@ test.describe("Recommendations page", () => {
   test("Surprise me button generates recommendations", async ({ page }) => {
     await page.goto("/recommend.html");
 
-    const surpriseBtn = page.getByRole("button", { name: /surprise me/i });
+    const surpriseBtn = page.getByRole("button", { name: /surprise me/i }).locator("visible=true");
     await surpriseBtn.waitFor({ state: "visible", timeout: 5000 });
     await surpriseBtn.click();
 
