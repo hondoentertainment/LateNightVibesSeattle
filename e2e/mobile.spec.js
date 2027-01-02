@@ -16,7 +16,19 @@ test.describe("Mobile viewport", () => {
     await expect(bottomNav.getByRole("link", { name: /for you/i })).toBeVisible();
     await expect(bottomNav.getByRole("link", { name: /plan/i })).toBeVisible();
     await expect(bottomNav.getByRole("link", { name: /saved/i })).toBeVisible();
-    await expect(bottomNav.getByRole("link", { name: /submit/i })).toBeVisible();
+    await expect(bottomNav.getByRole("link", { name: /last call/i })).toBeVisible();
+  });
+
+  test("the header stays small and still reaches every page", async ({ page }) => {
+    for (const path of ["/index.html", "/planner.html", "/last-call.html"]) {
+      await page.goto(path);
+      const header = page.locator(".topbar");
+      expect((await header.boundingBox())?.height).toBeLessThan(70);
+      await header.getByRole("link", { name: "Submit a Venue" }).scrollIntoViewIfNeeded();
+      await expect(header.getByRole("link", { name: "Submit a Venue" })).toBeInViewport();
+      const wide = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+      expect(wide).toBeLessThanOrEqual(0);
+    }
   });
 
   test("bottom nav Browse links to index", async ({ page }) => {

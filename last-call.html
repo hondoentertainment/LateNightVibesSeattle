@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0a0c12" />
+    <title>Last Call — Late Night Vibes</title>
+    <meta name="description" content="See which late-night places you can still get to, how long you would have there, and when to leave by." />
+    <meta property="og:title" content="Last Call — Late Night Vibes" />
+    <meta property="og:description" content="See which late-night places you can still get to, and when to leave by." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://late-night-vibes-seattle.vercel.app/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Late Night Vibes — last call" />
+    <link rel="icon" type="image/png" href="favicon.png" />
+    <link rel="apple-touch-icon" href="favicon-512.png" />
+    <link rel="apple-touch-startup-image" href="splash/splash-1170x2532.png" media="(device-width: 390px) and (device-height: 844px)" />
+    <link rel="apple-touch-startup-image" href="splash/splash-1290x2796.png" media="(device-width: 430px) and (device-height: 932px)" />
+    <link rel="apple-touch-startup-image" href="splash/splash-1242x2688.png" media="(device-width: 414px) and (device-height: 896px)" />
+    <link rel="apple-touch-startup-image" href="splash/splash-1284x2778.png" media="(device-width: 428px) and (device-height: 926px)" />
+    <link rel="apple-touch-startup-image" href="splash/splash-750x1334.png" media="(device-width: 375px) and (device-height: 667px)" />
+    <link rel="manifest" href="manifest.json" />
+    <link rel="canonical" href="https://late-night-vibes-seattle.vercel.app/last-call.html" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="last-call.css" />
+  </head>
+  <body>
+    <a href="#main" class="skip-link">Skip to content</a>
+    <header class="topbar" role="banner">
+      <div class="brand">
+        <img src="lnv-logo.png" alt="Late Night Vibes" class="header-logo" />
+      </div>
+      <nav class="top-actions desktop-only" aria-label="Main navigation">
+        <a href="index.html" class="nav-pill">Browse Venues</a>
+        <a href="recommend.html" class="nav-pill">Recommendations</a>
+        <a href="planner.html" class="nav-pill">Night Plan</a>
+        <a href="index.html?view=saved" class="nav-pill">Saved</a>
+        <a href="admin.html" class="nav-pill nav-admin">Admin</a>
+      </nav>
+    </header>
+
+    <main id="main" class="lc">
+      <h1>Last call</h1>
+      <p class="lc-intro" id="intro">What you can still get to, and how long you'd have there.</p>
+
+      <form class="lc-form" id="form">
+        <label class="field">I'm in
+          <select id="from"></select>
+        </label>
+        <label class="field">Leaving
+          <select id="when"></select>
+        </label>
+        <label class="field">Getting there
+          <select id="mode"><option value="ride">By car or ride</option><option value="walk">On foot</option></select>
+        </label>
+        <label class="field">I want at least
+          <select id="stay"><option value="30">30 minutes</option><option value="45">45 minutes</option><option value="60" selected>1 hour</option><option value="90">1½ hours</option><option value="120">2 hours</option></select>
+        </label>
+        <label class="field">For
+          <select id="want"><option value="">Anything</option></select>
+        </label>
+        <button type="button" class="btn-secondary lc-locate" id="locate">Use my location</button>
+      </form>
+      <p id="note" class="lc-note" role="status"></p>
+
+      <div id="results" aria-live="polite"><p class="lc-note">Loading places...</p></div>
+      <p class="lc-fine">Closing times are typical ones, not checked tonight, and kitchens stop earlier. Travel times are rough, measured between neighborhoods. Call before a long trip. <a href="safety.html">Plan the way home</a> or <a href="submit.html">suggest a venue</a>.</p>
+    </main>
+
+    <nav class="bottom-nav mobile-only" aria-label="Main navigation"></nav>
+
+    <script src="config.js"></script>
+    <script src="lib/cities.js"></script>
+    <script src="lib/core.js"></script>
+    <script src="lib/geo.js"></script>
+    <script src="lib/last-call.js"></script>
+    <script src="lib/shared-nav.js"></script>
+    <script>LNVNav.init({ page: "lastcall" });</script>
+    <script src="lib/mobile-haptics.js"></script>
+    <script>
+      if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(function () {});
+    </script>
+    <script>
+      (function () {
+        const cfg = window.LNV_CONFIG || {};
+        const domain = cfg.plausibleDomain || "";
+        if (!domain) return;
+        const s = document.createElement("script");
+        s.defer = true;
+        s.dataset.domain = domain;
+        s.src = "https://plausible.io/js/script.js";
+        document.head.appendChild(s);
+      })();
+    </script>
+    <script src="last-call.js"></script>
+  </body>
+</html>

@@ -284,6 +284,12 @@ body {
 .desktop-only { display: none; }
 .mobile-only  { display: flex; }
 
+/* Component rules further down set their own display, which used to bring the desktop panels back on phones,
+   doubled up with the phone controls. The top links are the exception: they slide sideways instead. */
+@media (max-width: 859px) {
+  .desktop-only:not(.top-actions) { display: none !important; }
+}
+
 @media (min-width: 860px) {
   .desktop-only { display: flex; }
   .mobile-only  { display: none !important; }
@@ -346,6 +352,24 @@ body {
   align-items: center;
   gap: 12px;
   flex-wrap: wrap;
+}
+
+/* On phones the links are one row that slides sideways, so the header stays 57px tall. */
+@media (max-width: 859px) {
+  .top-actions {
+    flex-wrap: nowrap;
+    flex: 1;
+    min-width: 0;
+    gap: 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(to right, #000 88%, transparent);
+    mask-image: linear-gradient(to right, #000 88%, transparent);
+    padding-right: 32px;
+  }
+  .top-actions > * { flex-shrink: 0; }
+  /* The browse page has its own phone search bar underneath. */
+  .top-actions .search-wrapper { display: none; }
 }
 
 .nav-city-label {
@@ -419,9 +443,11 @@ body {
   font-size: 16px;
 }
 
-.top-actions .search-wrapper {
-  flex: 0 1 auto;
-  min-width: 240px;
+@media (min-width: 860px) {
+  .top-actions .search-wrapper {
+    flex: 0 1 auto;
+    min-width: 240px;
+  }
 }
 
 /* ─── Mobile search bar ─── */

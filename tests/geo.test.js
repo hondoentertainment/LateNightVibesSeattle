@@ -1,4 +1,7 @@
+import { readFileSync } from "node:fs";
 import { describe, it, expect } from "vitest";
+import { getLiveCities } from "../lib/cities.js";
+import { loadDataFromCSV } from "../lib/core.js";
 
 const core = {
   normalizeValue: (v) => (v || "").toString().trim(),
@@ -25,6 +28,7 @@ if (typeof globalThis !== "undefined") {
 }
 
 import {
+  getAreaCenter,
   getCoordsForVenue,
   venueToVenueDistanceMiles,
   isWalkable,
@@ -46,6 +50,28 @@ describe("LNVGeo", () => {
       const venue = { Area: "Capitol Hill" };
       const coords = getCoordsForVenue(venue);
       expect(coords).not.toBeNull();
+    });
+  });
+
+  describe("venue positions", () => {
+    it("puts every venue of a live city near its own neighborhood, whatever the CSV says", () => {
+      getLiveCities().forEach((city) => {
+        const venues = loadDataFromCSV(readFileSync(city.csv, "utf8"));
+        venues.filter((v) => v.Area !== "Strip Clubs").forEach((v) => {
+          const center = getAreaCenter(v.Area, city.slug);
+          expect(center, `${city.slug}: ${v.Area}`).not.toBeNull();
+          const at = getCoordsForVenue(v, city.slug);
+          expect(core.haversineMiles(at[0], at[1], center[0], center[1])).toBeLessThan(0.3);
+        });
+      });
+    });
+    it("is the same each time and differs between venues", () => {
+      const at = (Name) => getCoordsForVenue({ Name, Area: "Ballard" });
+      expect(at("A bar")).toEqual(at("A bar"));
+      expect(at("A bar")).not.toEqual(at("B bar"));
+    });
+    it("leaves groups with no single spot off the map", () => {
+      expect(getCoordsForVenue({ Name: "X", Area: "Strip Clubs", Latitude: "47.6", Longitude: "-122.3" })).toBeNull();
     });
   });
 
